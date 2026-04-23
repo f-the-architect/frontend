@@ -1,6 +1,8 @@
 import Box from '@mui/material/Box';
 import Chip from '@mui/material/Chip';
+import Divider from '@mui/material/Divider';
 import Typography from '@mui/material/Typography';
+import EventStream from '@/components/EventStream';
 
 const services = [
   { name: 'Orchestrator', status: 'active', port: 8000 },
@@ -11,7 +13,7 @@ const services = [
 
 export default function Home() {
   return (
-    <Box sx={{ p: 4, maxWidth: 720, mx: 'auto' }}>
+    <Box sx={{ p: 4, maxWidth: 800, mx: 'auto' }}>
       <Typography variant="h4" fontWeight={700} gutterBottom>
         Agentory
       </Typography>
@@ -19,7 +21,10 @@ export default function Home() {
         AI Agent Orchestration Platform
       </Typography>
 
-      <Box display="flex" flexDirection="column" gap={2}>
+      <Typography variant="h6" fontWeight={600} mb={2}>
+        Services
+      </Typography>
+      <Box display="flex" flexDirection="column" gap={2} mb={4}>
         {services.map((svc) => (
           <Box
             key={svc.name}
@@ -48,6 +53,10 @@ export default function Home() {
           </Box>
         ))}
       </Box>
+
+      <Divider sx={{ mb: 4 }} />
+
+      <EventStream />
     </Box>
   );
 }
